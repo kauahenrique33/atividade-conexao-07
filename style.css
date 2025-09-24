@@ -1,0 +1,126 @@
+:root {
+  /* Variáveis de Cores */
+  --primary-color: #667eea;
+  --secondary-color: hsl(210, 3%, 66%);
+  --text-color-dark: #d7dde9;
+  --text-color-medium: #555;
+  --text-color-light: #d4d5da;
+  --background-color-start: #9c9db1;
+  --background-color-end: #cacad4;
+
+  /* Variáveis de Sombra */
+  --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-strong: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+  /* Variáveis de Espaçamento e Borda */
+  --spacing-small: 8px;
+  --spacing-medium: 15px;
+  --spacing-large: 30px;
+  --border-radius-large: 20px;
+  --border-radius-medium: 12px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* Mudança para um gradiente de fundo mais suave */
+  background: linear-gradient(45deg, var(--background-color-start), var(--background-color-end));
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.form-wrapper {
+  background: var(--text-color-light);
+  padding: 40px 35px;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-strong);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  /* Adição de uma animação de entrada */
+  animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+h2 {
+  margin-bottom: var(--spacing-large);
+  color: var(--text-color-dark);
+  font-weight: 600;
+  font-size: clamp(24px, 5vw, 28px);
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-bottom: var(--spacing-small);
+  font-weight: 500;
+  color: var(--text-color-medium);
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: var(--spacing-medium);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-medium);
+  font-size: 15px;
+  transition: all 0.3s ease-in-out;
+}
+
+input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 8px rgba(153, 160, 190, 0.4);
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px 16px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: var(--text-color-light);
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius-medium);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  margin-bottom: var(--spacing-medium);
+}
+
+button:hover {
+  /* Gradiente reverso no hover para um efeito visual interessante */
+  background: linear-gradient(-90deg, #cfd1d8, #878f91);
+  transform: translateY(-3px) scale(1.02);
+}
+
+p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+a {
+  color: var(--secondary-color);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+
+a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Animação para a entrada do formulário */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
