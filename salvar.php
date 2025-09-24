@@ -1,30 +1,50 @@
 <?php
 require "db.php";
 
-$nome  = trim($_POST["nome"] ?? "");
-$email = trim($_POST["email"] ?? "");
+$id    = (int)($_POST['id'] ?? 0); // se vier >0, é edição
+$nome  = trim($_POST['nome'] ?? "");
+$email = trim($_POST['email'] ?? "");
 
 // validações simples
 if ($nome === "" || $email === "") {
     die("Preencha nome e e-mail.");
 }
 
-$sql = "INSERT INTO usuarios (nome, email) VALUES (?, ?)";
-$stmt = mysqli_prepare($conn, $sql);
+if ($id > 0) {
+    // --- UPDATE ---
+    $sql = "UPDATE usuarios SET nome = ?, email = ? WHERE id = ?";
+    $stmt = mysqli_prepare($conn, $sql);
+    if (!$stmt) { die("Erro ao preparar: " . mysqli_error($conn)); }
 
-if (!$stmt) {
-    die("Erro ao preparar: " . mysqli_error($conn));
-}
+    mysqli_stmt_bind_param($stmt, "ssi", $nome, $email, $id);
+    $ok = mysqli_stmt_execute($stmt);
 
-mysqli_stmt_bind_param($stmt, "ss", $nome, $email);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
 
-if (mysqli_stmt_execute($stmt)) {
-    echo "Usuário cadastrado com sucesso!<br>";
-    echo '<a href="form.html">Voltar</a> | <a href="listar.php">Listar</a>';
+    if ($ok) {
+        header("Location: listar.php"); // PRG: evita re-envio do form
+        exit;
+    } else {
+        die("Erro ao atualizar: " . mysqli_error($conn));
+    }
 } else {
-    echo "Erro ao inserir: " . mysqli_stmt_error($stmt);
-}
+    // --- INSERT ---
+    $sql = "INSERT INTO usuarios (nome, email) VALUES (?, ?)";
+    $stmt = mysqli_prepare($conn, $sql);
+    if (!$stmt) { die("Erro ao preparar: " . mysqli_error($conn)); }
 
-mysqli_stmt_close($stmt);
-mysqli_close($conn);
+    mysqli_stmt_bind_param($stmt, "ss", $nome, $email);
+    $ok = mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+
+    if ($ok) {
+        header("Location: listar.php"); // após inserir, vai para a lista
+        exit;
+    } else {
+        die("Erro ao inserir: " . mysqli_error($conn));
+    }
+}
 ?>
